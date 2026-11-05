@@ -1,8 +1,8 @@
 cask "easybar" do
-  version "0.64.5"
-  sha256 "3254e6305f7a1457c2d08f90c630ab24c83b223da098092ca79e8ab1011c9f4d"
+  version "0.64.6"
+  sha256 "ff8a33e69508cc2479148a03a4c4173fe74fdddbce3061664b9c9edb0f077260"
 
-  url "https://github.com/easybar-app/easybar/releases/download/v0.64.5/EasyBar-0.64.5.zip"
+  url "https://github.com/easybar-app/easybar/releases/download/v0.64.6/EasyBar-0.64.6.zip"
   name "EasyBar"
   desc "Scriptable status bar with SwiftUI and Lua widgets"
   homepage "https://easybar.dev/"

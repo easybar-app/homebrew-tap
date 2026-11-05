@@ -1,10 +1,10 @@
 class EasybarCalendarAgent < Formula
   desc "Calendar EventKit helper service for EasyBar"
   homepage "https://github.com/easybar-app/easybar"
-  url "https://github.com/easybar-app/easybar/releases/download/v0.64.5/EasyBarCalendarAgent-0.64.5.zip"
-  sha256 "82b621a92254c0792b26bbd4b4bb1f6d4fc831d566a858284ec0f92f3a676a54"
+  url "https://github.com/easybar-app/easybar/releases/download/v0.64.6/EasyBarCalendarAgent-0.64.6.zip"
+  sha256 "1addf9f9c881ba5bbcb5acf03248551bd815e51c661aac05093609dcdcdabd1a"
   license "Apache-2.0"
-  version "0.64.5"
+  version "0.64.6"
 
   depends_on macos: :sonoma
 
