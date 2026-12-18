@@ -1,8 +1,8 @@
 cask "easybar-native" do
-  version "0.4.2"
-  sha256 "77117b02309e4c3cc0d504794cb3594378fba8d4ffe93a0a6fa9aec79b17f851"
+  version "0.5.0"
+  sha256 "c58912ae314a76a2a421b0ba93c95947c47f4e845628e3ba318b5f588beb9294"
 
-  url "https://github.com/easybar-app/easybar-native/releases/download/v0.4.2/EasyBarNative-0.4.2.zip"
+  url "https://github.com/easybar-app/easybar-native/releases/download/v0.5.0/EasyBarNative-0.5.0.zip"
   name "EasyBar Native"
   desc "Native macOS menu-bar frontend for EasyBarKit Lua widgets"
   homepage "https://github.com/easybar-app/easybar-native"
