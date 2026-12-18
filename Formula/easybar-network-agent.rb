@@ -1,10 +1,10 @@
 class EasybarNetworkAgent < Formula
   desc "Wi-Fi and network helper service for EasyBar"
   homepage "https://github.com/easybar-app/easybar"
-  url "https://github.com/easybar-app/easybar/releases/download/v0.64.6/EasyBarNetworkAgent-0.64.6.zip"
-  sha256 "d19db32d9e79224f7bd53ce9bbb37c4feb7e157083df5d152e1341120fe6bbe7"
+  url "https://github.com/easybar-app/easybar/releases/download/v0.65.0/EasyBarNetworkAgent-0.65.0.zip"
+  sha256 "3bfe3d1f9266d201a87cd4b4f073d05f614528e7b5c03b7ae68fc1ddb0917d34"
   license "Apache-2.0"
-  version "0.64.6"
+  version "0.65.0"
 
   depends_on macos: :sonoma
 
