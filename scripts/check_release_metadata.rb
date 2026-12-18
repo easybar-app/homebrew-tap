@@ -31,17 +31,22 @@ artifact_paths.each do |path|
   fail_with(relative_path, "missing SHA-256") unless sha256
   fail_with(relative_path, "invalid SHA-256") unless SHA256.match?(sha256)
 
+  # Validate the filename independently from the version in the tag.
+  match = url.match(%r{/releases/download/v(?<tag>[^/]+)/(?<asset>[^/]+)\.zip\z})
+  fail_with(relative_path, "URL must contain a versioned GitHub release asset") unless match
+  tag = match[:tag]
+
   if relative_path.start_with?("Casks/")
     version = quoted_value(contents, "version")
     fail_with(relative_path, "missing Cask version") unless version
     fail_with(relative_path, "invalid Cask version #{version.inspect}") unless SEMVER.match?(version)
-    fail_with(relative_path, "URL must interpolate the Cask version tag") unless url.include?('v#{version}')
-    fail_with(relative_path, "URL must interpolate the Cask version in its asset name") unless url.include?('#{version}')
-  else
-    match = url.match(%r{/releases/download/v(?<tag>[^/]+)/[^/]+-(?<asset>[^/]+)\.zip\z})
-    fail_with(relative_path, "URL must contain a versioned GitHub release asset") unless match
-    fail_with(relative_path, "release tag and asset version differ") unless match[:tag] == match[:asset]
-    fail_with(relative_path, "invalid Formula release version #{match[:tag].inspect}") unless SEMVER.match?(match[:tag])
+    fail_with(relative_path, "URL must interpolate the Cask version tag") unless tag == '#{version}'
+  elsif !SEMVER.match?(tag)
+    fail_with(relative_path, "invalid Formula release version #{tag.inspect}")
+  end
+
+  unless match[:asset].end_with?("-#{tag}")
+    fail_with(relative_path, "release tag and asset version differ")
   end
 end
 
